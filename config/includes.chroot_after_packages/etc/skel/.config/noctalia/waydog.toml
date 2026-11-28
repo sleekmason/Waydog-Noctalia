@@ -101,4 +101,4 @@ enabled = false
 [hooks]
 colors_changed = 'sleep 0.2; accent-tuner --apply'
 started = "ghostty-noctalia-fix &"
-theme_mode_changed = 'sleep 0.2; accent-tuner --apply'
+theme_mode_changed = 'accent-tuner --apply'
