@@ -110,16 +110,9 @@ apply() {
       done
       rebuild_colors ) &
     if [ "$changed" -eq 1 ]; then
-        st="${XDG_RUNTIME_DIR:-/tmp}/accent-tuner.stamp"
-        touch "$st"
         noctalia msg templates-apply >/dev/null 2>&1
-        for i in $(seq 20); do
-            [ "${XDG_DATA_HOME:-$HOME/.local/share}/themes/waydog/openbox-3/themerc" -nt "$st" ] && break
-            sleep 0.1
-        done
         ( sleep 1; rebuild_colors ) &
     fi
-    pgrep -x labwc >/dev/null && { labwc --reconfigure 2>/dev/null || pkill -HUP -x labwc; }
 }
 
 if [ "$1" = "--apply" ]; then
