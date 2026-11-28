@@ -69,7 +69,7 @@ reset_defaults() {
 }
 
 apply() {
-    local p="$1" f t h s l new changed=0
+    local p="$1" f t h s l new st i changed=0
     f=$(awk -v p="$p" 'BEGIN{printf "%.2f", p/100}')
 
     for t in "$T3" "$T4"; do
@@ -104,18 +104,22 @@ apply() {
         fi
     fi
 
-    rebuild_colors
-        rebuild_colors
     ( for i in $(seq 20); do
           [ "$N" -nt "$D3/waydog-colors.css" ] || break
           sleep 0.1
       done
       rebuild_colors ) &
     if [ "$changed" -eq 1 ]; then
+        st="${XDG_RUNTIME_DIR:-/tmp}/accent-tuner.stamp"
+        touch "$st"
         noctalia msg templates-apply >/dev/null 2>&1
-        ( sleep 1; rebuild_colors
-          pgrep -x labwc >/dev/null && { labwc --reconfigure 2>/dev/null || pkill -HUP -x labwc; } ) &
+        for i in $(seq 20); do
+            [ "${XDG_DATA_HOME:-$HOME/.local/share}/themes/waydog/openbox-3/themerc" -nt "$st" ] && break
+            sleep 0.1
+        done
+        ( sleep 1; rebuild_colors ) &
     fi
+    pgrep -x labwc >/dev/null && { labwc --reconfigure 2>/dev/null || pkill -HUP -x labwc; }
 }
 
 if [ "$1" = "--apply" ]; then
