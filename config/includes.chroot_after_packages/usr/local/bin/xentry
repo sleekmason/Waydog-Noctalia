@@ -152,8 +152,8 @@ _add_conky() {
       _msg="Install Conky with custom configurations?"
       do_it() { cd /tmp &&
 		  rm -fr /tmp/conky*
-		  wget --prefer-family=IPv4 https://raw.githubusercontent.com/sleekmason/packages/master/conky-waydog-trixie.zip --show-progress -q &&
-		        unzip -q /tmp/conky-waydog-trixie.zip
+		  wget --prefer-family=IPv4 https://raw.githubusercontent.com/sleekmason/packages-noctalia/master/conky-waydog-noctalia.zip --show-progress -q &&
+		        unzip -q /tmp/conky-waydog-noctalia.zip
                 conf="/home/${SUDO_USER}/.config"
                 if [ -d "$conf/conky" ]; then
                 rm -rf "$conf/conky.bak"
