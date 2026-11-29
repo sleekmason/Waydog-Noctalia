@@ -363,6 +363,11 @@
       </action>
     </keybind>    
     <!-- Wallpaper -->
+    <keybind key="W-S-v">
+      <action name="Execute">
+        <command>noctalia msg panel-toggle wallpaper</command>
+      </action>
+    </keybind>    
     <keybind key="W-v">
       <action name="Execute">
         <command>noctalia msg wallpaper-random</command>
