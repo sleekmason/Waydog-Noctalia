@@ -110,8 +110,14 @@ apply() {
       done
       rebuild_colors ) &
     if [ "$changed" -eq 1 ]; then
+        st="${XDG_RUNTIME_DIR:-/tmp}/accent-tuner.stamp"
+        touch "$st"
         noctalia msg templates-apply >/dev/null 2>&1
-        ( sleep 1; rebuild_colors ) &
+        ( for i in $(seq 40); do
+              [ "$D3/waydog-colors.css" -nt "$st" ] && break
+              sleep 0.05
+          done
+          rebuild_colors ) &
     fi
 }
 
