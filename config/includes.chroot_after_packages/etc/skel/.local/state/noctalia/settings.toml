@@ -8,6 +8,7 @@ custom_palette = "Dragon"
 
 [wallpaper]
 directory = "/usr/share/backgrounds/wallpapers"
+transition_duration = 1800
 
     [wallpaper.default]
     path = "/usr/share/backgrounds/wallpapers/Default.jpg"
