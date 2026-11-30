@@ -404,6 +404,10 @@ button {
   -gtk-outline-radius: 7px;
   color: shade(@window_fg_color, 1.08);
   outline-color: alpha(@accent_color,0.5);
+  border-top-color: mix(currentColor,@window_bg_color,0.94);
+  border-right-color: mix(currentColor,@window_bg_color,0.96);
+  border-left-color: mix(currentColor,@window_bg_color,0.96);
+  border-bottom-color: mix(currentColor,@window_bg_color,0.94);
   background-color: alpha(@card_bg_color,0.8);
 }
 notebook > header > tabs > arrow,
