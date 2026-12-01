@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-accent-tuner
+Exec=accent-tuner
+Icon=preferences-desktop-theme
+NoDisplay=true

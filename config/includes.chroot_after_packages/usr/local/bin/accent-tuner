@@ -139,7 +139,7 @@ fi
 
 pct=$(get_pct)
     rev=FALSE; [ -f "$REV" ] && rev=TRUE
-    out=$(yad --form --title="Accent Tuner" --window-icon=preferences-desktop-theme \
+    out=$(yad --form --title="Accent Tuner" --name="wd-yad-accent-tuner" \
         --width=340 --height=138 --borders=10 --center --buttons-layout=spread \
         --field="Current brightness (%)     :NUM" "$pct!10..100!1" \
         --field=" Reverse text color:CHK" "$rev" \

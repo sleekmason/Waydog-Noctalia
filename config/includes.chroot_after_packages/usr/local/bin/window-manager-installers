@@ -5,6 +5,7 @@ yad --title "WM Installers" --escape-ok \
 --button=" Exit!gtk-delete":1 \
 --text="Window Manager Installers\n" --text-align=center \
 --window-icon=applications-utilities \
+--name=wd-yad-wm-installers \
     --form \
     --field="Labwc":FBTN "x-terminal-emulator -T 'Labwc Compositor Installer' -e bash -c "labwc-installer"" \
     --field="Mango":FBTN "x-terminal-emulator -T 'Mango Compositor Installer' -e bash -c "mango-installer"" \

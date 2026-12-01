@@ -36,6 +36,7 @@ if command -v yad >/dev/null; then
   if [ "$MODE" = "installed" ]; then
     yad --title "Welcome to Waydog Noctalia!" \
       --window-icon=/usr/share/icons/ld-icons/paw-color.png \
+      --name=wd-yad-welcome \
       --width=428 --height=428 --center \
       --escape-ok --undecorated --skip-taskbar \
       --button=" Begin"!/usr/share/icons/gnome/22x22/places/debian-swirl.png!:"x-terminal-emulator -T 'Customization' -e 'sudo xentry -i'" \
@@ -46,6 +47,7 @@ if command -v yad >/dev/null; then
   else
     yad --title "Welcome to Waydog Noctalia!" \
       --window-icon=/usr/share/icons/ld-icons/paw-color.png \
+      --name=wd-yad-welcome \
       --width=428 --height=428 --center \
       --escape-ok --undecorated --skip-taskbar \
       --button="gtk-ok:0" \

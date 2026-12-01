@@ -46,7 +46,7 @@ fi
 
 (sleep 2; notify-send -i dialog-question -u low "Does this system control GRUB?" "(usually the last distro installed)") &
 
-selected_wallpaper="$(yad --file --add-preview --large-preview \
+selected_wallpaper="$(yad --file --add-preview --large-preview --name="wd-yad-grub-bg" \
     --title="GRUB Background Changer" --width=840 --height=600 --button="Apply:0" --button="Cancel:1" \
     --file-filter="Images | *.png *.PNG *.jpg *.JPG *.jpeg *.JPEG *.webp" \
     --filename="$start" 2>/dev/null)" || exit 0
@@ -85,7 +85,7 @@ done
 
 if [[ -f "$READY_FILE" ]]; then
     yad --progress --pulsate --no-buttons --skip-taskbar --borders=10 \
-        --title="GRUB BG Changer" \
+        --title="GRUB BG Changer" --name="wd-yad-grub-bg" \
         --image="preferences-desktop-wallpaper" \
         --text=" Please allow GRUB to update before rebooting.\n (approx. 10-15 seconds)" \
         --no-focus &

@@ -20,6 +20,7 @@ fi
 
 selected_wallpaper="$(yad --file --add-preview --large-preview \
     --title="SDDM Background Changer" --width=840 --height=600 --button="Apply:0" --button="Cancel:1" \
+    --name=wd-yad-sddm-bg \
     --file-filter="Images | *.png *.PNG *.jpg *.JPG *.jpeg *.JPEG *.webp" \
     --filename="$start" 2>/dev/null)" || exit 0
 
