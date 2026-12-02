@@ -3399,7 +3399,8 @@ notebook > header tabs {
   margin: -1px;
 }
 notebook > header.top > tabs > tab:hover, notebook > header.bottom > tabs > tab:hover, notebook > header.left > tabs > tab:hover, notebook > header.right > tabs > tab:hover {
-  background-color: alpha(currentColor,0.07);
+  color: @accent_fg_color;
+  background-color: shade(@accent_bg_color,1.1);
 }
 notebook > header.top {
   border-bottom-style: solid;
@@ -3532,11 +3533,13 @@ notebook > header tab.reorderable-page:hover {
   box-shadow: none;
 }
 notebook > header tab.reorderable-page:checked {
-  background-color: alpha(currentColor,0.1);
+  color: @accent_fg_color;
+  background-color: shade(@accent_bg_color,1.0);
   box-shadow: none;
 }
 notebook > header tab.reorderable-page:checked:hover {
-  background-color: alpha(currentColor,0.12);
+  color: @accent_fg_color;
+  background-color: shade(@accent_bg_color,1.1);
 }
 notebook > header tab button.flat {
   color: alpha(currentColor,0.3);
