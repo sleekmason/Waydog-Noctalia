@@ -5,3 +5,4 @@ color-scheme='prefer-dark'
 
 [org/xfce/mousepad/preferences/view]
 color-scheme='noctalia'
+show-line-numbers=true
