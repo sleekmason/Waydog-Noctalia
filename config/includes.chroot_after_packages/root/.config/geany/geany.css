@@ -1,0 +1,11 @@
+statusbar {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+}
+
+menubar {
+    background-color: @accent_bg_color;
+}
+menubar > menuitem > label {
+    color: @accent_fg_color;
+}

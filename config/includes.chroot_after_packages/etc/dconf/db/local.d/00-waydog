@@ -2,3 +2,6 @@
 gtk-theme='adw-gtk3-dark'
 icon-theme='Obsidian'
 color-scheme='prefer-dark'
+
+[org/xfce/mousepad/preferences/view]
+color-scheme='noctalia'
