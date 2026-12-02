@@ -31,11 +31,10 @@ transparency_mode = "soft"
 wallpaper_show_names = false
 
 [bar.default]
+background_opacity = 0.8
 start  = ["launcher", "wallpaper", "accent", "workspaces", "taskbar"]
 center = []
 end    = ["tray", "hotcorners", "notifications", "clipboard", "bluetooth", "volume", "brightness", "battery", "clock", "network", "control-center", "session"]
-margin_ends = 48
-background_opacity = 0.8
 
 [widget.taskbar]
 show_all_outputs = true
