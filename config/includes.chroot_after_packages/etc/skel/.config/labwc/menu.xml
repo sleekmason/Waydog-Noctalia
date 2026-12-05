@@ -139,7 +139,7 @@
     <!--<separator/> -->
     <!-- <menu id="/Debian"/> -->
     <menu icon="preferences-desktop" id="toggles-314" label="Toggles">
-      <item label="Accent Tuner" icon="preferences-desktop-theme">
+      <item label="Accent Tuner" icon="applications-graphics">
         <action name="Execute">
           <execute>accent-tuner</execute>
         </action>

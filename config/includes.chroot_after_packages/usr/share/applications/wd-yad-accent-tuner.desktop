@@ -2,5 +2,5 @@
 Type=Application
 Name=wd-yad-accent-tuner
 Exec=accent-tuner
-Icon=preferences-desktop-theme
+Icon=applications-graphics
 NoDisplay=true
