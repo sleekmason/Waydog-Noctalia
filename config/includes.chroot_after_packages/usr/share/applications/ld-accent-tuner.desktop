@@ -4,5 +4,5 @@ Name=Accent Tuner
 Exec=accent-tuner
 StartupNotify=false
 Terminal=false
-Icon=preferences-desktop-theme
+Icon=applications-graphics
 Categories=GNOME;GTK;Settings;System;Utility;
