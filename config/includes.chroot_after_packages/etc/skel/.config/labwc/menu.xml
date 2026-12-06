@@ -158,7 +158,12 @@
         <action name="Execute">
           <execute>menu-icons-toggle</execute>
         </action>
-      </item>    
+      </item>
+      <item label="Noctalia Repo On/Off" icon="emblem-downloads">
+        <action name="Execute">
+          <execute>noctalia-repo-toggle</execute>
+        </action>
+      </item>         
       <item label="OSProber On/Off" icon="applications-system">
         <action name="Execute">
           <execute>osprober-toggle</execute>

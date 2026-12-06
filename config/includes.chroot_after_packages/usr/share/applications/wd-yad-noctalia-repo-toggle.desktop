@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=wd-yad-noctalia-repo-toggle
+Exec=noctalia-repo-toggle
+Icon=emblem-downloads
+NoDisplay=true

@@ -1,0 +1,75 @@
+#!/bin/bash
+# noctalia-repo-toggle - enables/disables the Noctalia repository.
+# Made by sleekmason 6 Dec 2026
+
+current_version=$(dpkg-query -W -f='${Version}' noctalia 2>/dev/null)
+current_version=${current_version:-not installed}
+
+IFS= read -r -d '' INFO <<EOF
+
+             Noctalia Repository Toggle
+               
+  Enable or disable Noctalia's repository and update
+  apt. Upgrade from a terminal after if desired.
+ 
+  WARNING - Upgrading Noctalia could have unexpected
+  consequences depending on version changes.
+ 
+  The Noctalia version currently installed should be
+  considered stable for Waydog use, with any further
+  updates unnecessary unless otherwise suggested.
+
+  Before enabling the repository, consider searching
+  the release notes for version changes. See:
+ 
+  https://github.com/noctalia-dev/noctalia/releases
+EOF
+
+SRC=/etc/apt/sources.list.d/noctalia-trixie.sources
+
+run_with_progress() {
+    pkexec sh -c "echo ok; $1 >/dev/null 2>&1" | {
+        read -r _ || exit 1
+        {
+            (
+                i=0
+                while sleep 0.2; do
+                    i=$(( i + (95 - i) / 8 + 1 ))
+                    (( i > 95 )) && i=95
+                    echo "$i"
+                done
+            ) &
+            ticker=$!
+            read -r _
+            kill "$ticker" 2>/dev/null
+            echo 100
+        } | yad --progress --hide-text \
+                --name=wd-yad-noctalia-repo-toggle \
+                --title="Updating Apt" \
+                --text="Updating apt repositories..." \
+                --width=320 --auto-close --no-buttons 2>/dev/null
+    }
+    return "${PIPESTATUS[0]}"
+}
+
+repo_enable() {
+    run_with_progress "sed -i 's/^Enabled:.*/Enabled: True/' $SRC && apt-get update"
+}
+repo_disable() {
+    run_with_progress "sed -i 's/^Enabled:.*/Enabled: False/' $SRC && apt-get update"
+}
+
+echo "$INFO" | yad --text-info --justify=left \
+    --name=wd-yad-noctalia-repo-toggle \
+    --title="Noctalia Repository Toggle" \
+    --text="    Your current Noctalia version is: <span foreground='#5fafd7'><b>$current_version</b></span>" \
+    --show-uri --uri-color='#5fafd7' \
+    --width=510 --height=433 --borders=12 \
+    --button="Enable!gtk-ok:2" \
+    --button="Disable!gtk-apply:3" \
+    --button="Close!gtk-delete:1"
+
+case $? in
+    2) repo_enable  && notify-send "Noctalia repo enabled" ;;
+    3) repo_disable && notify-send "Noctalia Repo disabled" ;;
+esac

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Noctalia Repo On/Off
+Exec=noctalia-repo-toggle
+StartupNotify=false
+Terminal=false
+Icon=emblem-downloads
+Categories=ld-misc-tools;
