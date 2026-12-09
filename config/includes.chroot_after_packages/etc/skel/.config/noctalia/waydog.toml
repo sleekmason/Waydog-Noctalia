@@ -37,6 +37,7 @@ custom_palette = "Dragon"
     [theme.templates.user.waydog-gtk3]
     input_path  = "$XDG_CONFIG_HOME/noctalia/templates/waydog-gtk3.css"
     output_path = "$XDG_CONFIG_HOME/gtk-3.0/waydog-colors.css"
+    post_hook = "accent-tuner --rebuild"
 
     [theme.templates.user.waydog-gtk4]
     input_path  = "$XDG_CONFIG_HOME/noctalia/templates/waydog-gtk4.css"

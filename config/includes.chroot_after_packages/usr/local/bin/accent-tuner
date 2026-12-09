@@ -121,6 +121,7 @@ apply() {
     fi
 }
 
+if [ "$1" = "--rebuild" ]; then rebuild_colors; exit 0; fi
 if [ "$1" = "--apply" ]; then
     SF="$CFG/noctalia/accent-tuner-source"
     src=$(noctalia msg config-get theme.source 2>/dev/null | tr -d "'\" ")
