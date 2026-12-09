@@ -299,7 +299,12 @@
         <action name="Execute">
           <execute>noctalia msg settings-toggle</execute>
         </action>
-      </item>      
+      </item>
+      <item label="Pavucontrol" icon="pavucontrol">
+        <action name="Execute">
+          <execute>pavucontrol</execute>
+        </action>
+      </item>  
       <item label="SDDM Login BG" icon="display">
         <action name="Execute">
           <execute>sddm-bg</execute>
