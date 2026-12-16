@@ -7,7 +7,7 @@ current_version=${current_version:-not installed}
 
 IFS= read -r -d '' INFO <<EOF
 
-             Noctalia Repository Toggle
+                 Noctalia Repository Toggle
                
   Enable or disable Noctalia's repository and update apt.
   Upgrade from a terminal afterward if desired.
