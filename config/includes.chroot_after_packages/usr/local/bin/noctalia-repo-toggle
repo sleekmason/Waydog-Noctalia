@@ -9,19 +9,20 @@ IFS= read -r -d '' INFO <<EOF
 
              Noctalia Repository Toggle
                
-  Enable or disable Noctalia's repository and update
-  apt. Upgrade from a terminal after if desired.
+  Enable or disable Noctalia's repository and update apt.
+  Upgrade from a terminal afterward if desired.
  
-  WARNING - Upgrading Noctalia could have unexpected
-  consequences depending on version changes.
+  WARNING - Upgrading Noctalia may have undesired changes
+  depending on version updates.
  
-  The Noctalia version currently installed should be
-  considered stable for Waydog use, with any further
-  updates unnecessary unless otherwise suggested.
+  The version as currently installed should be considered
+  stable for Waydog use, with further updates unnecessary
+  unless otherwise suggested.
 
-  Before enabling the repository, consider searching
-  the release notes for version changes. See:
- 
+  Before enabling the repository, consider searching both
+  the forum and release notes for any changes or issues.
+  
+  https://sourceforge.net/p/lilidog/discussion/updates/
   https://github.com/noctalia-dev/noctalia/releases
 EOF
 
@@ -63,8 +64,9 @@ echo "$INFO" | yad --text-info --justify=left \
     --name=wd-yad-noctalia-repo-toggle \
     --title="Noctalia Repository Toggle" \
     --text="    Your current Noctalia version is: <span foreground='#5fafd7'><b>$current_version</b></span>" \
+    --fontname="JetBrains Mono Regular 10" \
     --show-uri --uri-color='#5fafd7' \
-    --width=510 --height=433 --borders=12 \
+    --width=497 --height=452 --borders=12 \
     --button="Enable!gtk-ok:2" \
     --button="Disable!gtk-apply:3" \
     --button="Close!gtk-delete:1"
