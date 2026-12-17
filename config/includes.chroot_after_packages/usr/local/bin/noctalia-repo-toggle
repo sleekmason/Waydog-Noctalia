@@ -20,7 +20,10 @@ IFS= read -r -d '' INFO <<EOF
   unless otherwise suggested.
 
   Before enabling the repository, consider searching both
-  the forum and release notes for any changes or issues.
+  the forum and release notes for any changes.
+
+  Making a snapshot with Timeshift prior to upgrading may
+  be helpful in case of problems. (Utilities menu) 
   
   https://sourceforge.net/p/lilidog/discussion/updates/
   https://github.com/noctalia-dev/noctalia/releases
@@ -66,7 +69,7 @@ echo "$INFO" | yad --text-info --justify=left \
     --text="    Your current Noctalia version is: <span foreground='#5fafd7'><b>$current_version</b></span>" \
     --fontname="JetBrains Mono Regular 10" \
     --show-uri --uri-color='#5fafd7' \
-    --width=497 --height=452 --borders=12 \
+    --width=497 --height=506 --borders=12 \
     --button="Enable!gtk-ok:2" \
     --button="Disable!gtk-apply:3" \
     --button="Close!gtk-delete:1"
