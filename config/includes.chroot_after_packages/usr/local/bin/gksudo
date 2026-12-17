@@ -2,10 +2,7 @@
 # Wrapper for adding environmental variables for pkexec usage and theme
 # changes for root, with one dbus session for root app use until reboot.
 
-G3="$HOME/.config/gtk-3.0"; G4="$HOME/.config/gtk-4.0"
 T=$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null | tr -d "'")
-GS="$HOME/.local/share/gtksourceview-4/styles/noctalia.xml"
-GG="${XDG_CONFIG_HOME:-$HOME/.config}/geany/colorschemes/Noctalia.conf"
 
 pkexec env \
     XDG_SESSION_TYPE="$XDG_SESSION_TYPE" \
@@ -14,23 +11,24 @@ pkexec env \
     GIO_USE_VFS=local \
     GIO_USE_VOLUME_MONITOR=unix \
     ${T:+GTK_THEME="$T"} \
+    QT_QPA_PLATFORMTHEME="${QT_QPA_PLATFORMTHEME:-qt6ct}" \
+    ${QT_QPA_PLATFORM:+QT_QPA_PLATFORM="$QT_QPA_PLATFORM"} \
     sh -c '
-        for p in "$1:gtk-3.0" "$2:gtk-4.0"; do
-            src=${p%:*}; dst=/root/.config/${p##*:}
-            [ -f "$src/noctalia.css" ] || continue
-            mkdir -p "$dst"
-            cat "$src/noctalia.css" "$src/waydog-colors.css" 2>/dev/null | grep -v "@import" > "$dst/gtk.css.tmp" &&
-                mv -f "$dst/gtk.css.tmp" "$dst/gtk.css" || rm -f "$dst/gtk.css.tmp"
+        H=$1; shift
+        for v in gtk-3.0 gtk-4.0; do
+            [ -f "$H/.config/$v/noctalia.css" ] || continue
+            mkdir -p "/root/.config/$v"
+            cat "$H/.config/$v/noctalia.css" "$H/.config/$v/waydog-colors.css" 2>/dev/null | grep -v "@import" > "/root/.config/$v/gtk.css.tmp" &&
+                mv -f "/root/.config/$v/gtk.css.tmp" "/root/.config/$v/gtk.css"
         done
-        for f in "$3:.local/share/gtksourceview-4/styles/noctalia.xml" "$4:.config/geany/colorschemes/Noctalia.conf"; do
-            src=${f%%:*}; dst=/root/${f#*:}
-            [ -f "$src" ] || continue
-            mkdir -p "${dst%/*}"
-            cp "$src" "$dst.tmp" && mv -f "$dst.tmp" "$dst" || rm -f "$dst.tmp"
+        for f in .local/share/gtksourceview-4/styles/noctalia.xml .config/geany/colorschemes/Noctalia.conf .config/qt6ct/colors/noctalia.conf; do
+            [ -f "$H/$f" ] || continue
+            mkdir -p "/root/${f%/*}"
+            cp "$H/$f" "/root/$f.tmp" && mv -f "/root/$f.tmp" "/root/$f"
         done
         S=/root/.cache/dbus-root-bus; A="unix:path=$S"
         dbus-send --bus="$A" --dest=org.freedesktop.DBus / org.freedesktop.DBus.Peer.Ping >/dev/null 2>&1 ||
             { mkdir -p /root/.cache; rm -f "$S"; env -u XDG_RUNTIME_DIR dbus-daemon --session --fork --address="$A"; }
-        shift 4
+        case "$(ldd "$(command -v "$1")" 2>/dev/null)" in *libQt5Core*) export QT_QPA_PLATFORMTHEME=qt5ct ;; esac
         DBUS_SESSION_BUS_ADDRESS="$A" exec "$@"
-    ' sh "$G3" "$G4" "$GS" "$GG" "$@"
+    ' sh "$HOME" "$@"
