@@ -20,13 +20,13 @@ IFS= read -r -d '' INFO <<EOF
   unless otherwise suggested.
 
   Before enabling the repository, consider searching both
-  the forum and release notes for any changes.
+  the forum and release notes for any issues and changes.
 
-  Making a snapshot with Timeshift prior to upgrading may
-  be helpful in case of problems. (Utilities menu) 
-  
   https://sourceforge.net/p/lilidog/discussion/updates/
   https://github.com/noctalia-dev/noctalia/releases
+
+  Making a snapshot with Timeshift prior to upgrading may
+  be helpful in case of problems. (Utilities menu)
 EOF
 
 SRC=/etc/apt/sources.list.d/noctalia-trixie.sources
