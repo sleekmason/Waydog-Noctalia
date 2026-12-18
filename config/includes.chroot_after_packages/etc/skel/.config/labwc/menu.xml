@@ -295,6 +295,11 @@
           <execute>logout-theme-chooser</execute>
         </action>
       </item>
+      <item label="Luckybackup" icon="luckybackup">
+        <action name="Execute">
+          <execute>luckybackup</execute>
+        </action>
+      </item>      
       <item label="Noctalia Settings" icon="noctalia">
         <action name="Execute">
           <execute>noctalia msg settings-toggle</execute>
