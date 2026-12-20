@@ -41,6 +41,10 @@ show_all_outputs = true
 show_window_title = true
 window_title_max_width = 106
 
+[dock]
+icon_size = 34
+main_axis_padding = 12
+
 [hot_corners]
 enabled = false
 
