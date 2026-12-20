@@ -13,6 +13,7 @@ declare -A FRIENDLY_NAMES=(
   ["grimshot save area --notify"]="Screenshot Area"
   ["grimshot save area --wait 10 --notify"]="Screenshot Area Wait 10s"
   ["toggleShowDesktop"]="Show Desktop"
+  ["noctalia msg dock-toggle"]="Dock On/Off"
   ["noctalia msg panel-toggle wallpaper"]="Wallpapers"
   ["noctalia msg wallpaper-random"]="Wallpaper toggle"
   ["noctalia msg settings-toggle"]="Noctalia settings"
