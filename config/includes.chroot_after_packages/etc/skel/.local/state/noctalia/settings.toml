@@ -44,6 +44,7 @@ window_title_max_width = 106
 [dock]
 icon_size = 34
 main_axis_padding = 12
+pinned = [ "firefox-esr", "thunar", "xfce4-terminal", "geany" ]
 
 [hot_corners]
 enabled = false
