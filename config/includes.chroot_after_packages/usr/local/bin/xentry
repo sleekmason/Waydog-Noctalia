@@ -251,7 +251,8 @@ sed -i '/welcome-backend.sh.*/d' /home/"${SUDO_USER}"/.config/labwc/autostart
 if ! grep hypervisor /proc/cpuinfo ; then
     sed -i '/vmrestore.*/d' /home/"${SUDO_USER}"/.config/labwc/autostart
 fi
- 
+
+pkill -HUP -x labwc 2>/dev/null || true 
 _end_message
 
 if [ "$_interactive" = "yes" ]; then
@@ -279,6 +280,5 @@ else
  echo ""
  echo "   -------------------------------------------------------[0m"
  echo ""
-pkill -HUP -x labwc 2>/dev/null || true
 echo $'\n\nPress any key to quit ...'; read -srn1
  fi
