@@ -349,7 +349,7 @@
           <execute>noctalia msg panel-toggle wallpaper</execute>
         </action>
       </item>
-      <item label="Waydog Installers" icon="system-software-update">
+      <item label="Waydog Installers" icon="system-installer">
         <action name="Execute">
           <execute>waydog-installers</execute>
         </action>
