@@ -361,13 +361,19 @@
       <action name="Execute">
         <command>noctalia msg settings-toggle</command>
       </action>
-    </keybind>    
+    </keybind>
+    <!-- Dock -->
+    <keybind key="W-S-d">
+      <action name="Execute">
+        <command>noctalia msg dock-toggle</command>
+      </action>
+    </keybind>
     <!-- Wallpaper -->
     <keybind key="W-S-v">
       <action name="Execute">
         <command>noctalia msg panel-toggle wallpaper</command>
       </action>
-    </keybind>    
+    </keybind>
     <keybind key="W-v">
       <action name="Execute">
         <command>noctalia msg wallpaper-random</command>
@@ -377,7 +383,7 @@
       <action name="Execute">
         <command>toggle-random</command>
       </action>
-    </keybind>    
+    </keybind>
     <!-- Gamma -->
     <keybind key="W-g">
       <action name="Execute">
@@ -400,7 +406,7 @@
       <action name="Execute">
         <command>hotcorners-toggle</command>
       </action>
-    </keybind>    
+    </keybind>
     <!-- Help -->
     <keybind key="W-F1">
       <action name="Execute">
