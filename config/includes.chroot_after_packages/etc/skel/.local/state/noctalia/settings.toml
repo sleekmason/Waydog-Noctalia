@@ -43,8 +43,10 @@ window_title_max_width = 106
 
 [dock]
 icon_size = 34
+launcher_icon = "search"
+launcher_position = "start"
 main_axis_padding = 12
-pinned = [ "firefox-esr", "thunar", "xfce4-terminal", "geany" ]
+pinned = [ "firefox-esr", "thunar", "xfce4-terminal" ]
 
 [hot_corners]
 enabled = false
