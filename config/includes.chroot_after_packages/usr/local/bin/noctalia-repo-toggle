@@ -12,8 +12,8 @@ IFS= read -r -d '' INFO <<EOF
   Enable or disable Noctalia's repository and update apt.
   Upgrade from a terminal afterward if desired.
  
-  WARNING - Upgrading Noctalia may have undesired changes
-  depending on version updates.
+  WARNING - Upgrading Noctalia may have undesired effects
+  depending on the release.
  
   The version as currently installed should be considered
   stable for Waydog use, with further updates unnecessary
