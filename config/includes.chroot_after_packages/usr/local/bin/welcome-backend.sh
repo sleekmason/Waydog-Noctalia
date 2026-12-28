@@ -37,7 +37,7 @@ if command -v yad >/dev/null; then
     yad --title "Welcome to Waydog Noctalia!" \
       --window-icon=/usr/share/icons/ld-icons/paw-color.png \
       --name=ld-welcome \
-      --width=428 --height=428 --center \
+      --width=428 --height=413 --center \
       --escape-ok --undecorated --skip-taskbar \
       --button=" Begin"!/usr/share/icons/gnome/22x22/places/debian-swirl.png!:"x-terminal-emulator -T 'Customization' -e 'sudo xentry -i'" \
       --button=" Exit!application-exit:0" \
@@ -49,7 +49,7 @@ if command -v yad >/dev/null; then
     yad --title "Welcome to Waydog Noctalia!" \
       --window-icon=/usr/share/icons/ld-icons/paw-color.png \
       --name=ld-welcome \
-      --width=428 --height=428 --center \
+      --width=428 --height=413 --center \
       --escape-ok --undecorated --skip-taskbar \
       --button="gtk-ok:0" \
       --show-uri --uri-color='#5fafd7' \

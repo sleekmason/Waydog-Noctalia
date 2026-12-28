@@ -1,18 +1,17 @@
 
-    Thank you for installing Waydog Noctalia. See
-    the settings panel for all of the options.
+             Welcome to Waydog Noctalia!
     
     Main theme changes are controlled through the
     Noctalia wallpaper dialog. Switch from Custom
     to Wallpaper for auto mode.
     
-    To report any issues:
-    https://sourceforge.net/p/lilidog/discussion/
-  
-    Use 'Ctrl+Alt+k' to see the current keybinds.
-    
     Look in the Utilities menu and the installers
     for the programs most used in the build.
+    
+    Use 'Ctrl+Alt+k' to see the current keybinds.
+    
+    To report any issues:
+    https://sourceforge.net/p/lilidog/discussion/
 
     If you would like to customize your system by
     answering some questions now, press the Begin
