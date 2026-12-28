@@ -91,6 +91,7 @@
     <windowRule identifier="com.gabm.satty" serverDecoration="yes"/>
     <windowRule identifier="ld-logout" title="Logout Menu" serverDecoration="no"/>
     <windowRule title="Accent Tuner"><action name="MoveTo" x="60" y="120"/></windowRule>
+    <windowRule identifier="ld-icon-menu" title="Icon Menu" skipTaskbar="yes" serverDecoration="no"><action name="MoveTo" x="52" y="68"/></windowRule>
   </windowRules>
   <windowSwitcher preview="yes" outlines="yes" unshade="yes">
     <osd show="yes" style="classic" output="all" thumbnailLabelFormat="%T"/>
@@ -350,6 +351,11 @@
     <keybind key="C-A-d">
       <action name="Execute">
         <command>wdmenu</command>
+      </action>
+    </keybind>
+    <keybind key="W-i">
+      <action name="Execute">
+        <command>icon-menu</command>
       </action>
     </keybind>
     <!-- Noctalia Panel -->
